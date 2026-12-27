@@ -115,6 +115,7 @@ const repairCategories=[{'name': 'Motor & Getriebe', 'items': ['Motor aus- und e
 
 const motorRemovalTopics=['Motor ausbauen','Motor einbauen','Motoraufhängung und Motorlager prüfen','Kontrolle nach dem Motoreinbau'];
 const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','Kurbelwelle prüfen und wechseln','Zylinder und Kolben auf Verschleiß prüfen'];
+const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
 const motorWorkItems={
  'Motor ausbauen':[
   'Vorbereitung und Arbeitsplatz',
@@ -176,6 +177,37 @@ const motorWorkItems={
   'Zylinder und Kolben vermessen',
   'Kolbenringe prüfen und Ringstoßspiel messen',
   'Prüfergebnisse auswerten und Zustand beurteilen'
+ ],
+ 'Getriebe aus- und einbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Motor und Getriebe für die Demontage vorbereiten',
+  'Getriebe ausbauen',
+  'Getriebe einsetzen und montieren',
+  'Abschließende Kontrolle'
+ ],
+ 'Getriebe zerlegen und zusammenbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Getriebe für die Zerlegung vorbereiten',
+  'Getriebe zerlegen und Bauteile entnehmen',
+  'Getriebe zusammenbauen und Bauteile einsetzen',
+  'Abschließende Kontrolle'
+ ],
+ 'Getriebe auf Verschleiß und Schäden prüfen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Getriebe zerlegen und Bauteile freilegen',
+  'Getrieberäder und Zahnflanken auf Verschleiß und Schäden prüfen',
+  'Getriebewellen, Lagerstellen und Ziehkeil prüfen',
+  'Prüfergebnisse auswerten und Zustand beurteilen'
+ ],
+ 'Getriebewellen, Zahnräder und Ausgleich':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Antriebswelle, Abtriebswelle und Getriebezahnräder zuordnen',
+  'Getriebewellen und Zahnräder ausgleichen',
+  'Korrekten Sitz, Beweglichkeit und ordnungsgemäße Funktion der Getriebebauteile prüfen'
  ]
 };
 function renderRepairTiles(host,items,onSelect,noteText){
@@ -196,6 +228,11 @@ function openMotorRemovalDetail(){
 function openCylinderDetail(){
  $('repairSubDetailTitle').textContent='Zylinder, Kolben & Kurbelwelle';
  renderRepairTiles($('repairSubDetailItems'),cylinderTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
+ show('repair-subdetail');
+}
+function openGearboxDetail(){
+ $('repairSubDetailTitle').textContent='Getriebe';
+ renderRepairTiles($('repairSubDetailItems'),gearboxTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
  show('repair-subdetail');
 }
 let selectedRepairTopic='';
@@ -236,6 +273,7 @@ function openRepairCategory(index){
  renderRepairTiles($('repairSubcategories'),category.items,(item)=>{
   if(index===0&&item==='Motor aus- und einbauen'){openMotorRemovalDetail();return;}
   if(index===0&&item==='Zylinder, Kolben & Kurbelwelle'){openCylinderDetail();return;}
+  if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
   alert('Der Bereich „'+item+'“ ist vorgemerkt. Die Inhalte werden später ausgearbeitet.');
  },'Ebene 2 · Unterbereich');
  show('repair-detail');
