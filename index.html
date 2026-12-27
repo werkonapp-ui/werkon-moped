@@ -116,6 +116,7 @@ const repairCategories=[{'name': 'Motor & Getriebe', 'items': ['Motor aus- und e
 const motorRemovalTopics=['Motor ausbauen','Motor einbauen','Motoraufhängung und Motorlager prüfen','Kontrolle nach dem Motoreinbau'];
 const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','Kurbelwelle prüfen und wechseln','Zylinder und Kolben auf Verschleiß prüfen'];
 const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
+const shiftTopics=['Schaltung einstellen','Schaltmechanismus aus- und einbauen','Schaltmechanismus zerlegen und zusammenbauen','Schaltung auf Verschleiß und Schäden prüfen'];
 const motorWorkItems={
  'Motor ausbauen':[
   'Vorbereitung und Arbeitsplatz',
@@ -208,6 +209,34 @@ const motorWorkItems={
   'Antriebswelle, Abtriebswelle und Getriebezahnräder zuordnen',
   'Getriebewellen und Zahnräder ausgleichen',
   'Korrekten Sitz, Beweglichkeit und ordnungsgemäße Funktion der Getriebebauteile prüfen'
+ ],
+ 'Schaltung einstellen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Schaltmechanismus und Schaltbetätigung prüfen',
+  'Schaltung einstellen',
+  'Schaltfunktion kontrollieren'
+ ],
+ 'Schaltmechanismus aus- und einbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Schaltmechanismus und Schaltbetätigung für den Ausbau vorbereiten',
+  'Schaltmechanismus ausbauen',
+  'Schaltmechanismus für den Einbau vorbereiten',
+  'Schaltmechanismus einbauen und montieren'
+ ],
+ 'Schaltmechanismus zerlegen und zusammenbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Schaltmechanismus zerlegen und Einzelteile entnehmen',
+  'Schaltmechanismus zusammenbauen',
+  'Zusammengebauten Schaltmechanismus kontrollieren'
+ ],
+ 'Schaltung auf Verschleiß und Schäden prüfen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Schaltmechanismus und Einzelteile auf Verschleiß und Schäden prüfen',
+  'Prüfergebnisse auswerten und Zustand beurteilen'
  ]
 };
 function renderRepairTiles(host,items,onSelect,noteText){
@@ -233,6 +262,11 @@ function openCylinderDetail(){
 function openGearboxDetail(){
  $('repairSubDetailTitle').textContent='Getriebe';
  renderRepairTiles($('repairSubDetailItems'),gearboxTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
+ show('repair-subdetail');
+}
+function openShiftDetail(){
+ $('repairSubDetailTitle').textContent='Schaltung';
+ renderRepairTiles($('repairSubDetailItems'),shiftTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
  show('repair-subdetail');
 }
 let selectedRepairTopic='';
@@ -274,6 +308,7 @@ function openRepairCategory(index){
   if(index===0&&item==='Motor aus- und einbauen'){openMotorRemovalDetail();return;}
   if(index===0&&item==='Zylinder, Kolben & Kurbelwelle'){openCylinderDetail();return;}
   if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
+   if(index===0&&item==='Schaltung'){openShiftDetail();return;}
   alert('Der Bereich „'+item+'“ ist vorgemerkt. Die Inhalte werden später ausgearbeitet.');
  },'Ebene 2 · Unterbereich');
  show('repair-detail');
