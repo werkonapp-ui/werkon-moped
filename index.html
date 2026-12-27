@@ -46,9 +46,16 @@
 let deferredPrompt;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true});
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo(0,0);if(id==='moped')renderVehicles()}document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
 const STORAGE_KEY='werkon.vehicles.v1';let vehicles=[];let editingId=null;let activeVehicleId=null;
-const $=id=>document.getElementById(id);const modelSuggestions={Simson:['S50','S51','S53','S70','SR50','SR80','KR51/1','KR51/2'],MZ:['ETZ 125','ETZ 150','ETZ 250','TS 125','TS 150','RT 125'],Kreidler:['Florett','Flory'],Zündapp:['KS 50','C 50 Sport'],Puch:['Maxi','M 50','Monza'],Andere:[]};
+const $=id=>document.getElementById(id);
+// Simson-Stammdaten: Vorschläge, keine automatische Identifikation des tatsächlich verbauten Motors.
+const modelSuggestions={Simson:['S50','S51 N','S51 B1-3','S51 B1-4','S51 B2-4','S51 E','S51 C','S51/1 B','S51/1 E','S53','S70','S83','KR51','KR51/1','KR51/1 S','KR51/2 N','KR51/2 E','KR51/2 L','SR1','SR2','SR4-1 Spatz','SR4-2 Star','SR4-3 Sperber','SR4-4 Habicht','SR50','SR80','MS50'],MZ:['ETZ 125','ETZ 150','ETZ 250','TS 125','TS 150','RT 125'],Kreidler:['Florett','Flory'],Zündapp:['KS 50','C 50 Sport'],Puch:['Maxi','M 50','Monza'],Andere:[]};
 const engineSuggestions={
- 'Simson|S50':['M53','M54'], 'Simson|S51':['M531','M541'], 'Simson|S53':['M543'], 'Simson|S70':['M741'], 'Simson|SR50':['M531','M541'], 'Simson|SR80':['M741'], 'Simson|KR51/1':['M53','M54'], 'Simson|KR51/2':['M531','M541'],
+ 'Simson|S50':['M53/2 KF','M53/21 KF','M53/22 KF'],
+ 'Simson|S51 N':['M531/2 KF'], 'Simson|S51 B1-3':['M531 KF'], 'Simson|S51 B1-4':['M541 KF'], 'Simson|S51 B2-4':['M541/4 KF'], 'Simson|S51 E':['M541/4 KF'], 'Simson|S51 C':['M541/5 KF'], 'Simson|S51/1 B':['M542 KF'], 'Simson|S51/1 E':['M542/4 KF','M542/5 KF'],
+ 'Simson|S53':['M543'], 'Simson|S70':['M741','M742'], 'Simson|S83':['M743'],
+ 'Simson|KR51':['M53 KHL','M53 KFR'], 'Simson|KR51/1':['M53/1 KH','M53/1 KFR'], 'Simson|KR51/1 S':['M53/11 AR'], 'Simson|KR51/2 N':['M531 KFR'], 'Simson|KR51/2 E':['M541 KFR'], 'Simson|KR51/2 L':['M541/1 KFR'],
+ 'Simson|SR4-1 Spatz':['M52 KH','SÖ 4-1'], 'Simson|SR4-2 Star':['M53 KF','M53/1 KF'], 'Simson|SR4-3 Sperber':['M54 KF'], 'Simson|SR4-4 Habicht':['M54/11 KF'],
+ 'Simson|SR50':['M531/2 KFS','M541 KFS','M541/1 KFS'], 'Simson|SR80':['M741 KFS'],
  'MZ|ETZ 125':['MM/125'], 'MZ|ETZ 150':['MM/150'], 'MZ|ETZ 250':['MM/250'], 'MZ|TS 125':['MM/125'], 'MZ|TS 150':['MM/150'], 'MZ|RT 125':['RT-125-Motor'],
  'Kreidler|Florett':['Kreidler Einzylinder-Zweitaktmotor'], 'Kreidler|Flory':['Kreidler Mofa-Zweitaktmotor'], 'Zündapp|KS 50':['Zündapp 50-cm³-Zweitaktmotor'], 'Zündapp|C 50 Sport':['Zündapp 50-cm³-Zweitaktmotor'], 'Puch|Maxi':['Puch E50','Puch ZA50'], 'Puch|M 50':['Puch M50-Motor'], 'Puch|Monza':['Puch 4-Gang-Motor']
 };
