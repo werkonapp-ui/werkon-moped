@@ -117,6 +117,7 @@ const motorRemovalTopics=['Motor ausbauen','Motor einbauen','Motoraufhängung un
 const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','Kurbelwelle prüfen und wechseln','Zylinder und Kolben auf Verschleiß prüfen'];
 const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
 const shiftTopics=['Schaltung einstellen','Schaltmechanismus aus- und einbauen','Schaltmechanismus zerlegen und zusammenbauen','Schaltung auf Verschleiß und Schäden prüfen'];
+const bearingSealTopics=['Kugellager prüfen und wechseln','Motorgehäusedichtungen prüfen und erneuern','Wellendichtringe prüfen und wechseln','Sonstige Dichtringe und Dichtstellen prüfen und erneuern'];
 const motorWorkItems={
  'Motor ausbauen':[
   'Vorbereitung und Arbeitsplatz',
@@ -236,6 +237,34 @@ const motorWorkItems={
   'Werkzeuge und Messmittel',
   'Schaltmechanismus und Einzelteile auf Verschleiß und Schäden prüfen',
   'Prüfergebnisse auswerten und Zustand beurteilen'
+ ],
+ 'Kugellager prüfen und wechseln':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Kugellager auf Verschleiß und Schäden prüfen',
+  'Kugellager ausbauen und ersetzen',
+  'Kugellager einsetzen und korrekten Sitz kontrollieren'
+ ],
+ 'Motorgehäusedichtungen prüfen und erneuern':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Alte Motorgehäusedichtungen entfernen',
+  'Dichtflächen und alte Dichtungen prüfen sowie Dichtflächen vorbereiten',
+  'Neue Motorgehäusedichtungen einsetzen'
+ ],
+ 'Wellendichtringe prüfen und wechseln':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Alte Wellendichtringe ausbauen',
+  'Wellendichtringe auf Verschleiß und Schäden prüfen',
+  'Neue Wellendichtringe einsetzen und korrekten Sitz kontrollieren'
+ ],
+ 'Sonstige Dichtringe und Dichtstellen prüfen und erneuern':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Alte Dichtringe ausbauen',
+  'Dichtringe und Dichtstellen auf Verschleiß und Schäden prüfen',
+  'Neue Dichtringe einsetzen und Dichtstellen kontrollieren'
  ]
 };
 function renderRepairTiles(host,items,onSelect,noteText){
@@ -268,10 +297,16 @@ function openShiftDetail(){
  renderRepairTiles($('repairSubDetailItems'),shiftTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
  show('repair-subdetail');
 }
+function openBearingSealDetail(){
+ $('repairSubDetailTitle').textContent='Lager & Dichtungen';
+ renderRepairTiles($('repairSubDetailItems'),bearingSealTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
+ show('repair-subdetail');
+}
 let selectedRepairTopic='';
 let selectedLevel4Item='';
 let selectedVehicle=null;
 function openMotorWorkItems(topic){
+ $('motorRemovalBack').textContent='← Zurück zu '+$('repairSubDetailTitle').textContent;
  $('motorRemovalDetailTitle').textContent=topic;
  renderRepairTiles($('motorRemovalDetailItems'),motorWorkItems[topic]||[],(item)=>openModelVariants(topic,item),'Ebene 4 · Einzelthema');
  show('motor-removal-detail');
@@ -308,6 +343,7 @@ function openRepairCategory(index){
   if(index===0&&item==='Zylinder, Kolben & Kurbelwelle'){openCylinderDetail();return;}
   if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
    if(index===0&&item==='Schaltung'){openShiftDetail();return;}
+  if(index===0&&item==='Lager & Dichtungen'){openBearingSealDetail();return;}
   alert('Der Bereich „'+item+'“ ist vorgemerkt. Die Inhalte werden später ausgearbeitet.');
  },'Ebene 2 · Unterbereich');
  show('repair-detail');
