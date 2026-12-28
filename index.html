@@ -114,11 +114,41 @@ $('vehicleBrand').addEventListener('click',()=>openPicker('brand'));$('vehicleBr
 const repairCategories=[{'name': 'Motor & Getriebe', 'items': ['Motor aus- und einbauen', 'Zylinder, Kolben & Kurbelwelle', 'Getriebe', 'Schaltung', 'Lager & Dichtungen', 'Motorwartung']}, {'name': 'Vergaser & Kraftstoffversorgung', 'items': ['Vergaser aus- und einbauen', 'Vergaser reinigen & warten', 'Vergaser einstellen', 'Tank & Benzinhahn', 'Luftfilter & Ansaugsystem', 'Kraftstoffleitungen & Kraftstoffversorgung prüfen']}, {'name': 'Zündung & Elektrik', 'items': ['Zündanlage & Zündzeitpunkt', 'Unterbrecher-, elektronische Zündung & Lichtmaschine', 'Zündkerze & Zündkabel', 'Kabelbaum & Beleuchtung', 'Batterie & Ladeanlage', 'Elektrische Fehlersuche']}, {'name': 'Kupplung & Antrieb', 'items': ['Kupplung', 'Kupplung einstellen & warten', 'Primärantrieb', 'Kette', 'Ritzel & Kettenrad', 'Kettenspannung']}, {'name': 'Fahrwerk & Bremsen', 'items': ['Telegabel & Federbeine', 'Räder', 'Radlager', 'Lenkkopflager', 'Reifen', 'Bremsen, Bremszüge & Betätigung']}, {'name': 'Rahmen & Karosserie', 'items': ['Rahmen', 'Schwinge', 'Sitzbank, Tank & Seitendeckel', 'Schutzbleche & Verkleidung', 'Ständer & Fußrasten', 'Lenker & Bedienelemente']}];
 
 const motorRemovalTopics=['Motor ausbauen','Motor einbauen','Motoraufhängung und Motorlager prüfen','Kontrolle nach dem Motoreinbau'];
+const carburetorInstallTopics=['Vergaser ausbauen','Vergaser zerlegen und Einzelteile zuordnen','Vergaser zusammenbauen','Vergaser einbauen'];
 const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','Kurbelwelle prüfen und wechseln','Zylinder und Kolben auf Verschleiß prüfen'];
 const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
 const shiftTopics=['Schaltung einstellen','Schaltmechanismus aus- und einbauen','Schaltmechanismus zerlegen und zusammenbauen','Schaltung auf Verschleiß und Schäden prüfen'];
 const bearingSealTopics=['Kugellager prüfen und wechseln','Motorgehäusedichtungen prüfen und erneuern','Wellendichtringe prüfen und wechseln','Sonstige Dichtringe und Dichtstellen prüfen und erneuern'];
 const motorMaintenanceTopics=['Motor zerlegen und vorbereiten','Motorgehäuse prüfen und instand setzen','Motorbauteile reinigen und aufbereiten','Motor zusammenbauen, warten und Endkontrolle durchführen'];
+const carburetorWorkItems={
+ 'Vergaser ausbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Kraftstoffzufuhr, Luftzufuhr und Bowdenzüge trennen',
+  'Vergaserbefestigung lösen',
+  'Vergaser entnehmen'
+ ],
+ 'Vergaser zerlegen und Einzelteile zuordnen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Vergaser zerlegen, Einzelteile entnehmen und sortieren',
+  'Einzelteile gründlich reinigen'
+ ],
+ 'Vergaser zusammenbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Gereinigte Einzelteile auf Vollständigkeit und Zustand prüfen',
+  'Vergaserbauteile wieder zusammensetzen',
+  'Schwimmer und bewegliche Bauteile kontrollieren'
+ ],
+ 'Vergaser einbauen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Vergaser einsetzen und befestigen',
+  'Kraftstoffzufuhr, Luftzufuhr und Bowdenzüge anschließen',
+  'Vergaserfunktion kontrollieren'
+ ]
+};
 const motorWorkItems={
  'Motor ausbauen':[
   'Vorbereitung und Arbeitsplatz',
@@ -307,6 +337,11 @@ function renderRepairTiles(host,items,onSelect,noteText){
   b.append(ico,title,note);b.addEventListener('click',()=>onSelect(item,i));host.append(b);
  });
 }
+function openCarburetorInstallDetail(){
+ $('repairSubDetailTitle').textContent='Vergaser aus- und einbauen';
+ renderRepairTiles($('repairSubDetailItems'),carburetorInstallTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
+ show('repair-subdetail');
+}
 function openMotorRemovalDetail(){
  $('repairSubDetailTitle').textContent='Motor aus- und einbauen';
  renderRepairTiles($('repairSubDetailItems'),motorRemovalTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
@@ -338,7 +373,8 @@ let selectedVehicle=null;
 function openMotorWorkItems(topic){
  $('motorRemovalBack').textContent='← Zurück zu '+$('repairSubDetailTitle').textContent;
  $('motorRemovalDetailTitle').textContent=topic;
- renderRepairTiles($('motorRemovalDetailItems'),motorWorkItems[topic]||[],(item)=>openModelVariants(topic,item),'Ebene 4 · Einzelthema');
+ const workItems=carburetorWorkItems[topic]||motorWorkItems[topic]||[];
+ renderRepairTiles($('motorRemovalDetailItems'),workItems,(item)=>openModelVariants(topic,item),'Ebene 4 · Einzelthema');
  show('motor-removal-detail');
 }
 function openModelVariants(topic,item){
@@ -369,6 +405,7 @@ function openRepairCategory(index){
  const category=repairCategories[index];if(!category)return;
  $('repairDetailTitle').textContent=category.name;
  renderRepairTiles($('repairSubcategories'),category.items,(item)=>{
+  if(index===1&&item==='Vergaser aus- und einbauen'){openCarburetorInstallDetail();return;}
   if(index===0&&item==='Motor aus- und einbauen'){openMotorRemovalDetail();return;}
   if(index===0&&item==='Zylinder, Kolben & Kurbelwelle'){openCylinderDetail();return;}
   if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
