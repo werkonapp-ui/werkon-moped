@@ -115,12 +115,36 @@ const repairCategories=[{'name': 'Motor & Getriebe', 'items': ['Motor aus- und e
 
 const motorRemovalTopics=['Motor ausbauen','Motor einbauen','Motoraufhängung und Motorlager prüfen','Kontrolle nach dem Motoreinbau'];
 const carburetorInstallTopics=['Vergaser ausbauen','Vergaser zerlegen und Einzelteile zuordnen','Vergaser zusammenbauen','Vergaser einbauen'];
+const carburetorMaintenanceTopics=['Vergaser äußerlich reinigen','Vergaser innen reinigen','Vergaserbauteile auf Verschleiß und Schäden prüfen','Vergaserbauteile warten und Verschleißteile ersetzen'];
 const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','Kurbelwelle prüfen und wechseln','Zylinder und Kolben auf Verschleiß prüfen'];
 const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
 const shiftTopics=['Schaltung einstellen','Schaltmechanismus aus- und einbauen','Schaltmechanismus zerlegen und zusammenbauen','Schaltung auf Verschleiß und Schäden prüfen'];
 const bearingSealTopics=['Kugellager prüfen und wechseln','Motorgehäusedichtungen prüfen und erneuern','Wellendichtringe prüfen und wechseln','Sonstige Dichtringe und Dichtstellen prüfen und erneuern'];
 const motorMaintenanceTopics=['Motor zerlegen und vorbereiten','Motorgehäuse prüfen und instand setzen','Motorbauteile reinigen und aufbereiten','Motor zusammenbauen, warten und Endkontrolle durchführen'];
 const carburetorWorkItems={
+ 'Vergaser äußerlich reinigen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Reinigungsmaterialien',
+  'Vergasergehäuse und äußere Bauteile reinigen'
+ ],
+ 'Vergaser innen reinigen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Reinigungsmaterialien',
+  'Vergaserkanäle und Einzelteile im Inneren reinigen'
+ ],
+ 'Vergaserbauteile auf Verschleiß und Schäden prüfen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Vergaserbauteile auf Verschleiß und Beschädigungen prüfen',
+  'Düsen, Schwimmer und Dichtflächen kontrollieren'
+ ],
+ 'Vergaserbauteile warten und Verschleißteile ersetzen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Verschlissene Vergaserbauteile austauschen',
+  'Dichtungen und Dichtelemente erneuern',
+  'Bewegliche Vergaserbauteile warten'
+ ],
  'Vergaser ausbauen':[
   'Vorbereitung und Arbeitsplatz',
   'Werkzeuge und Materialien',
@@ -342,6 +366,11 @@ function openCarburetorInstallDetail(){
  renderRepairTiles($('repairSubDetailItems'),carburetorInstallTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
  show('repair-subdetail');
 }
+function openCarburetorMaintenanceDetail(){
+ $('repairSubDetailTitle').textContent='Vergaser reinigen und warten';
+ renderRepairTiles($('repairSubDetailItems'),carburetorMaintenanceTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
+ show('repair-subdetail');
+}
 function openMotorRemovalDetail(){
  $('repairSubDetailTitle').textContent='Motor aus- und einbauen';
  renderRepairTiles($('repairSubDetailItems'),motorRemovalTopics,(item)=>openMotorWorkItems(item),'Ebene 3 · Themenbereich');
@@ -406,6 +435,7 @@ function openRepairCategory(index){
  $('repairDetailTitle').textContent=category.name;
  renderRepairTiles($('repairSubcategories'),category.items,(item)=>{
   if(index===1&&item==='Vergaser aus- und einbauen'){openCarburetorInstallDetail();return;}
+  if(index===1&&item==='Vergaser reinigen & warten'){openCarburetorMaintenanceDetail();return;}
   if(index===0&&item==='Motor aus- und einbauen'){openMotorRemovalDetail();return;}
   if(index===0&&item==='Zylinder, Kolben & Kurbelwelle'){openCylinderDetail();return;}
   if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
