@@ -118,6 +118,7 @@ const cylinderTopics=['Zylinder aus- und einbauen','Kolben aus- und einbauen','K
 const gearboxTopics=['Getriebe aus- und einbauen','Getriebe zerlegen und zusammenbauen','Getriebe auf Verschleiß und Schäden prüfen','Getriebewellen, Zahnräder und Ausgleich'];
 const shiftTopics=['Schaltung einstellen','Schaltmechanismus aus- und einbauen','Schaltmechanismus zerlegen und zusammenbauen','Schaltung auf Verschleiß und Schäden prüfen'];
 const bearingSealTopics=['Kugellager prüfen und wechseln','Motorgehäusedichtungen prüfen und erneuern','Wellendichtringe prüfen und wechseln','Sonstige Dichtringe und Dichtstellen prüfen und erneuern'];
+const motorMaintenanceTopics=['Motor zerlegen und vorbereiten','Motorgehäuse prüfen und instand setzen','Motorbauteile reinigen und aufbereiten','Motor zusammenbauen, warten und Endkontrolle durchführen'];
 const motorWorkItems={
  'Motor ausbauen':[
   'Vorbereitung und Arbeitsplatz',
@@ -265,6 +266,35 @@ const motorWorkItems={
   'Alte Dichtringe ausbauen',
   'Dichtringe und Dichtstellen auf Verschleiß und Schäden prüfen',
   'Neue Dichtringe einsetzen und Dichtstellen kontrollieren'
+ ],
+ 'Motor zerlegen und vorbereiten':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Anbauteile und äußere Komponenten demontieren',
+  'Motor in seine Baugruppen zerlegen',
+  'Einzelteile sortieren'
+ ],
+ 'Motorgehäuse prüfen und instand setzen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Messmittel',
+  'Motorgehäuse und Gehäusehälften auf Schäden prüfen sowie Zustand beurteilen',
+  'Dichtflächen und Lagersitze kontrollieren',
+  'Motorgehäuse vermessen',
+  'Motorgehäuse instand setzen'
+ ],
+ 'Motorbauteile reinigen und aufbereiten':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Reinigungsmaterialien',
+  'Motorbauteile von Öl, Schmutz und Ablagerungen reinigen',
+  'Gereinigte Bauteile auf Beschädigungen prüfen'
+ ],
+ 'Motor zusammenbauen, warten und Endkontrolle durchführen':[
+  'Vorbereitung und Arbeitsplatz',
+  'Werkzeuge und Materialien',
+  'Motorbauteile und Baugruppen zusammenführen',
+  'Motorgehäuse schließen und Motor montieren',
+  'Äußere Motorwartung und Dichtheitskontrolle',
+  'Motorlauf und Funktion kontrollieren'
  ]
 };
 function renderRepairTiles(host,items,onSelect,noteText){
@@ -344,6 +374,11 @@ function openRepairCategory(index){
   if(index===0&&item==='Getriebe'){openGearboxDetail();return;}
    if(index===0&&item==='Schaltung'){openShiftDetail();return;}
   if(index===0&&item==='Lager & Dichtungen'){openBearingSealDetail();return;}
+  if(index===0&&item==='Motorwartung'){
+   $('repairSubDetailTitle').textContent='Motorwartung';
+   renderRepairTiles($('repairSubDetailItems'),motorMaintenanceTopics,(topic)=>openMotorWorkItems(topic),'Ebene 3 · Themenbereich');
+   show('repair-subdetail');return;
+  }
   alert('Der Bereich „'+item+'“ ist vorgemerkt. Die Inhalte werden später ausgearbeitet.');
  },'Ebene 2 · Unterbereich');
  show('repair-detail');
